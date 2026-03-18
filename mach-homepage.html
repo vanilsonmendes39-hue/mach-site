@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mach Soluções para Perfuração | Fluidos de Alta Performance</title>
+<meta name="description" content="Soluções de engenharia química de alta performance para Mineração, Poços de Água, HDD e Construção Civil. Onde houver desafio no solo, a Mach entrega estabilidade e produtividade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #111F3A;
+    --navy-light: #1C2E4A;
+    --navy-border: #1E3150;
+    --orange: #F07B10;
+    --orange-light: #FF9830;
+    --orange-dim: rgba(240,123,16,0.15);
+    --gray-text: #8FA3BC;
+    --gray-light: #C8D6E5;
+    --white: #F0F4F8;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-border); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(240,123,16,0.12);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--orange-light) !important; transform: translateY(-1px); }
+
+  .nav-burger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .nav-burger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 1px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 5vw 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(240,123,16,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(28,46,74,0.8) 0%, transparent 70%),
+      linear-gradient(160deg, #0A1628 0%, #0d1e38 50%, #0A1628 100%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; overflow: hidden; opacity: 0.06;
+    background-image:
+      linear-gradient(var(--orange) 1px, transparent 1px),
+      linear-gradient(90deg, var(--orange) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 100% 50%, black, transparent);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 760px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-body);
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--orange);
+  }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .hero-headline em {
+    font-style: normal;
+    color: var(--orange);
+    display: block;
+  }
+  .hero-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 300;
+    color: var(--gray-text);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border: none; border-radius: 2px;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border: 1px solid rgba(240,243,248,0.25);
+    border-radius: 2px;
+    text-decoration: none; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 48px; flex-wrap: wrap;
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 42px; font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px; font-weight: 400;
+    color: var(--gray-text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .hero-visual {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+    opacity: 0.12;
+    display: flex; align-items: center; justify-content: flex-end;
+  }
+  .drill-icon {
+    width: 100%; max-width: 520px;
+    height: 100%;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gray-text); z-index: 2;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint svg { opacity: 0.5; }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SEGMENTS ── */
+  #segmentos {
+    padding: 100px 5vw;
+    background: var(--navy);
+  }
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .section-sub {
+    font-size: 15px; font-weight: 300;
+    color: var(--gray-text);
+    max-width: 480px;
+    margin-bottom: 60px;
+  }
+  .segments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .seg-card {
+    position: relative;
+    background: var(--navy-mid);
+    border: 1px solid var(--navy-border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+  .seg-card:hover { border-color: var(--orange); transform: translateY(-4px); z-index: 2; }
+  .seg-card-img {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--navy-light);
+    position: relative; overflow: hidden;
+  }
+  .seg-card-img svg {
+    width: 100%; height: 100%; opacity: 0.4;
+    transition: opacity 0.3s;
+  }
+  .seg-card:hover .seg-card-img svg { opacity: 0.6; }
+  .seg-card-body { padding: 24px 20px 28px; }
+  .seg-card-tag {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .seg-card-name {
+    font-family: var(--font-display);
+    font-size: 26px; font-weight: 800;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+  .seg-card-desc {
+    font-size: 13px; font-weight: 300;
+    color: var(--gray-text);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .seg-card-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .seg-card-list li {
+    font-size: 12px; font-weight: 400;
+    color: var(--gray-text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .seg-card-list li::before {
+    content: '';
+    display: block; width: 16px; height: 1px;
+    background: var(--orange); flex-shrink: 0;
+  }
+  .seg-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--orange); text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .seg-link:hover { gap: 10px; }
+  .seg-accent {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .seg-card:hover .seg-accent { transform: scaleX(1); }
+
+  /* ── SOBRE ── */
+  #sobre {
+    padding: 100px 5vw;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--navy-border);
+    border-bottom: 1px solid var(--navy-border);
+  }
+  .sobre-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .sobre-quote {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .sobre-quote span { color: var(--orange); }
+  .sobre-text {
+    font-size: 15px; font-weight: 300;
+    color: var(--gray-text);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .sobre-text strong { color: var(--white); font-weight: 500; }
+  .sobre-pillars {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-top: 16px;
+  }
+  .pillar {
+    padding: 20px;
+    border: 1px solid var(--navy-border);
+    border-left: 3px solid var(--orange);
+    background: var(--navy);
+  }
+  .pillar-num {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 900;
+    color: var(--orange); opacity: 0.4;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .pillar-label {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gray-light);
+  }
+  .sobre-visual {
+    position: relative;
+  }
+  .sobre-card {
+    background: var(--navy);
+    border: 1px solid var(--navy-border);
+    padding: 36px;
+  }
+  .sobre-card-title {
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 20px;
+  }
+  .sobre-card-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .sobre-card-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    font-size: 14px; font-weight: 400;
+    color: var(--gray-text); line-height: 1.5;
+  }
+  .sobre-card-list li .icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--orange-dim);
+    border: 1px solid rgba(240,123,16,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; border-radius: 2px;
+  }
+  .sobre-card-list li strong { color: var(--white); display: block; font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+
+  /* ── DIFERENCIAIS ── */
+  #diferenciais {
+    padding: 100px 5vw;
+    background: var(--navy);
+  }
+  .dif-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .dif-card {
+    padding: 40px 28px;
+    background: var(--navy-mid);
+    border: 1px solid var(--navy-border);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .dif-card:hover { border-color: rgba(240,123,16,0.4); }
+  .dif-num {
+    font-family: var(--font-display);
+    font-size: 56px; font-weight: 900;
+    color: var(--orange); opacity: 0.12;
+    line-height: 1; position: absolute; top: 24px; right: 24px;
+  }
+  .dif-icon {
+    width: 48px; height: 48px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(240,123,16,0.25);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px; border-radius: 2px;
+    font-size: 20px;
+  }
+  .dif-title {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white); margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .dif-desc {
+    font-size: 13px; font-weight: 300;
+    color: var(--gray-text); line-height: 1.7;
+  }
+
+  /* ── PRODUTOS ── */
+  #produtos {
+    padding: 100px 5vw;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--navy-border);
+  }
+  .produtos-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    margin-bottom: 60px;
+  }
+  .produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+  .prod-card {
+    background: var(--navy);
+    border: 1px solid var(--navy-border);
+    padding: 36px 32px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+  .prod-card:hover { border-color: var(--orange); }
+  .prod-card-tag {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 16px;
+  }
+  .prod-card-name {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 800;
+    text-transform: uppercase;
+    color: var(--white); margin-bottom: 12px;
+    line-height: 1;
+  }
+  .prod-card-desc {
+    font-size: 14px; font-weight: 300;
+    color: var(--gray-text); line-height: 1.7;
+    flex: 1; margin-bottom: 28px;
+  }
+  .prod-card-props {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .prop-badge {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--orange);
+    padding: 5px 12px;
+    border: 1px solid rgba(240,123,16,0.3);
+    border-radius: 1px;
+    background: var(--orange-dim);
+  }
+  .prod-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--orange); text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .prod-link:hover { gap: 12px; }
+
+  /* ── NORMAS ── */
+  #normas {
+    padding: 60px 5vw;
+    background: var(--navy);
+    border-top: 1px solid var(--navy-border);
+  }
+  .normas-inner {
+    display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+  }
+  .normas-text {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gray-text);
+  }
+  .normas-badges {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .norma-badge {
+    font-family: var(--font-display);
+    font-size: 15px; font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gray-light);
+    padding: 10px 20px;
+    border: 1px solid var(--navy-border);
+    background: var(--navy-mid);
+    border-radius: 2px;
+  }
+  .norma-badge span { color: var(--orange); }
+
+  /* ── CTA FINAL ── */
+  #contato {
+    padding: 120px 5vw;
+    background: var(--navy-mid);
+    border-top: 2px solid var(--orange);
+    position: relative; overflow: hidden;
+  }
+  #contato::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,123,16,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .cta-headline {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.95; color: var(--white);
+    margin-bottom: 20px;
+  }
+  .cta-headline span { color: var(--orange); display: block; }
+  .cta-text {
+    font-size: 15px; font-weight: 300;
+    color: var(--gray-text); line-height: 1.8;
+    margin-bottom: 36px;
+  }
+  .cta-whatsapp {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25D366;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 15px; font-weight: 600;
+    padding: 16px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-bottom: 16px;
+  }
+  .cta-whatsapp:hover { opacity: 0.9; transform: translateY(-2px); }
+  .cta-form {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .cta-form-title {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gray-text);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: var(--navy);
+    border: 1px solid var(--navy-border);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 12px 16px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--orange);
+  }
+  .form-select option { background: var(--navy); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    background: var(--orange);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 16px 32px;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060E1A;
+    border-top: 1px solid var(--navy-border);
+    padding: 60px 5vw 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 48px;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 30px; font-weight: 900;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .footer-brand-name span { color: var(--orange); }
+  .footer-brand-desc {
+    font-size: 13px; font-weight: 300;
+    color: var(--gray-text); line-height: 1.7;
+    margin-bottom: 20px; max-width: 280px;
+  }
+  .footer-col-title {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 14px; font-weight: 300;
+    color: var(--gray-text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-contact-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; font-weight: 300;
+    color: var(--gray-text); margin-bottom: 12px;
+  }
+  .footer-contact-item strong { color: var(--white); font-weight: 500; display: block; }
+  .footer-bottom {
+    border-top: 1px solid var(--navy-border);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+    gap: 16px;
+  }
+  .footer-copy {
+    font-size: 12px; font-weight: 300;
+    color: var(--gray-text);
+  }
+  .footer-copy span { color: var(--orange); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    text-decoration: none;
+    transition: transform 0.2s;
+    animation: pulse-wa 3s ease-in-out infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); animation: none; }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+    50% { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 8px rgba(37,211,102,0.15); }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .anim { opacity: 0; animation: fadeInUp 0.7s ease forwards; }
+  .anim-d1 { animation-delay: 0.1s; }
+  .anim-d2 { animation-delay: 0.25s; }
+  .anim-d3 { animation-delay: 0.4s; }
+  .anim-d4 { animation-delay: 0.55s; }
+  .anim-d5 { animation-delay: 0.7s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .segments-grid { grid-template-columns: repeat(2, 1fr); }
+    .dif-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+    .sobre-inner { grid-template-columns: 1fr; gap: 48px; }
+    .cta-inner { grid-template-columns: 1fr; gap: 48px; }
+    .produtos-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero-stats { gap: 32px; }
+    .sobre-pillars { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .segments-grid { grid-template-columns: 1fr 1fr; }
+    .dif-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .segments-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">MACH<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#segmentos">Segmentos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#contato" class="nav-cta">Fale com um Especialista</a></li>
+  </ul>
+  <button class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <!-- SVG decorativo de fundo (ícone de broca estilizado) -->
+  <div class="hero-visual" aria-hidden="true">
+    <svg class="drill-icon" viewBox="0 0 400 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="175" y="0" width="50" height="500" rx="8" fill="#F07B10"/>
+      <rect x="160" y="480" width="80" height="40" rx="4" fill="#F07B10"/>
+      <polygon points="160,520 240,520 200,700" fill="#F07B10"/>
+      <rect x="140" y="100" width="20" height="300" rx="4" fill="#F07B10" opacity="0.3"/>
+      <rect x="240" y="100" width="20" height="300" rx="4" fill="#F07B10" opacity="0.3"/>
+      <rect x="120" y="180" width="160" height="8" rx="2" fill="#F07B10" opacity="0.2"/>
+      <rect x="120" y="220" width="160" height="8" rx="2" fill="#F07B10" opacity="0.2"/>
+      <rect x="120" y="260" width="160" height="8" rx="2" fill="#F07B10" opacity="0.2"/>
+      <rect x="120" y="300" width="160" height="8" rx="2" fill="#F07B10" opacity="0.2"/>
+      <rect x="120" y="340" width="160" height="8" rx="2" fill="#F07B10" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow anim anim-d1">Engenharia de fluidos de perfuração</div>
+    <h1 class="hero-headline anim anim-d2">
+      Performance<br>Máxima
+      <em>em Fluidos.</em>
+    </h1>
+    <p class="hero-sub anim anim-d3">
+      Soluções de engenharia química de alta performance para
+      <strong>Mineração, Poços de Água, HDD e Construção Civil.</strong>
+      Onde houver desafio no solo, a Mach entrega estabilidade e produtividade.
+    </p>
+    <div class="hero-actions anim anim-d4">
+      <a href="#segmentos" class="btn-primary">
+        Conheça Nossas Soluções
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contato" class="btn-secondary">
+        Fale com um Especialista
+      </a>
+    </div>
+    <div class="hero-stats anim anim-d5">
+      <div>
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Segmentos atendidos</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Foco em performance</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">BR</div>
+        <div class="hero-stat-label">Cobertura nacional</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="1" y="1" width="14" height="22" rx="7"/>
+      <circle cx="8" cy="7" r="2" fill="currentColor" stroke="none">
+        <animateTransform attributeName="transform" type="translate" values="0,0;0,8;0,0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+    Scroll
+  </div>
+</section>
+
+<!-- SEGMENTOS -->
+<section id="segmentos">
+  <div class="section-label">Onde atuamos</div>
+  <h2 class="section-title">Nossos<br>Segmentos</h2>
+  <p class="section-sub">Soluções especializadas para cada desafio. Cada setor tem sua complexidade — a Mach tem a resposta técnica certa.</p>
+
+  <div class="segments-grid">
+
+    <!-- Mineração -->
+    <a href="#" class="seg-card">
+      <div class="seg-accent"></div>
+      <div class="seg-card-img">
+        <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Torre de sondagem estilizada -->
+          <polygon points="150,20 80,350 220,350" stroke="#F07B10" stroke-width="2" fill="rgba(240,123,16,0.04)"/>
+          <line x1="150" y1="20" x2="150" y2="380" stroke="#F07B10" stroke-width="3" opacity="0.6"/>
+          <rect x="100" y="340" width="100" height="40" rx="2" fill="#1C2E4A" stroke="#F07B10" stroke-width="1" opacity="0.5"/>
+          <rect x="130" y="380" width="40" height="60" rx="2" fill="#F07B10" opacity="0.3"/>
+          <line x1="80" y1="120" x2="220" y2="120" stroke="#F07B10" stroke-width="1" opacity="0.3"/>
+          <line x1="95" y1="200" x2="205" y2="200" stroke="#F07B10" stroke-width="1" opacity="0.3"/>
+          <line x1="110" y1="280" x2="190" y2="280" stroke="#F07B10" stroke-width="1" opacity="0.2"/>
+          <circle cx="150" cy="20" r="8" fill="#F07B10" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="seg-card-body">
+        <div class="seg-card-tag">01 · Mineração</div>
+        <div class="seg-card-name">Mineração</div>
+        <p class="seg-card-desc">Máxima recuperação de testemunho e preservação de ferramentas em grandes profundidades.</p>
+        <ul class="seg-card-list">
+          <li>Fluidos de Perfuração</li>
+          <li>Sensores e equipamentos para perfilagem</li>
+          <li>Recicladoras de lama de perfuração</li>
+        </ul>
+        <span class="seg-link">
+          Saiba mais
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Água -->
+    <a href="#" class="seg-card">
+      <div class="seg-accent"></div>
+      <div class="seg-card-img">
+        <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Poço artesiano estilizado -->
+          <rect x="120" y="20" width="60" height="360" rx="4" fill="rgba(240,123,16,0.05)" stroke="#F07B10" stroke-width="1.5" opacity="0.5"/>
+          <rect x="125" y="25" width="50" height="350" rx="2" fill="rgba(240,123,16,0.03)"/>
+          <line x1="150" y1="25" x2="150" y2="375" stroke="#F07B10" stroke-width="1" opacity="0.4" stroke-dasharray="8 6"/>
+          <ellipse cx="150" cy="320" rx="60" ry="20" fill="rgba(56,140,220,0.15)" stroke="#388CDC" stroke-width="1" opacity="0.6"/>
+          <ellipse cx="150" cy="340" rx="60" ry="20" fill="rgba(56,140,220,0.25)" stroke="#388CDC" stroke-width="1" opacity="0.5"/>
+          <ellipse cx="150" cy="360" rx="60" ry="20" fill="rgba(56,140,220,0.35)" stroke="#388CDC" stroke-width="1.5" opacity="0.7"/>
+          <circle cx="150" cy="20" r="8" fill="#388CDC" opacity="0.5"/>
+          <line x1="100" y1="320" x2="200" y2="320" stroke="#388CDC" stroke-width="1" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="seg-card-body">
+        <div class="seg-card-tag">02 · Recursos Hídricos</div>
+        <div class="seg-card-name">Água</div>
+        <p class="seg-card-desc">Fluidos biodegradáveis que garantem a integridade do aquífero e o aumento da vazão.</p>
+        <ul class="seg-card-list">
+          <li>Fluidos de Perfuração</li>
+          <li>Recicladoras de lama de perfuração</li>
+          <li>Assistência técnica em campo</li>
+        </ul>
+        <span class="seg-link">
+          Saiba mais
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Civil -->
+    <a href="#" class="seg-card">
+      <div class="seg-accent"></div>
+      <div class="seg-card-img">
+        <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Estaca escavada -->
+          <rect x="60" y="20" width="180" height="20" rx="2" fill="#F07B10" opacity="0.3"/>
+          <rect x="90" y="40" width="120" height="240" rx="4" fill="rgba(240,123,16,0.04)" stroke="#F07B10" stroke-width="1.5" opacity="0.5"/>
+          <rect x="110" y="55" width="80" height="210" rx="2" fill="rgba(240,123,16,0.06)"/>
+          <polygon points="110,265 190,265 150,380" fill="rgba(240,123,16,0.2)" stroke="#F07B10" stroke-width="1"/>
+          <line x1="60" y1="140" x2="90" y2="140" stroke="#F07B10" stroke-width="1.5" opacity="0.4"/>
+          <line x1="210" y1="140" x2="240" y2="140" stroke="#F07B10" stroke-width="1.5" opacity="0.4"/>
+          <line x1="60" y1="200" x2="90" y2="200" stroke="#F07B10" stroke-width="1.5" opacity="0.3"/>
+          <line x1="210" y1="200" x2="240" y2="200" stroke="#F07B10" stroke-width="1.5" opacity="0.3"/>
+          <circle cx="150" cy="380" r="12" fill="#F07B10" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="seg-card-body">
+        <div class="seg-card-tag">03 · Engenharia Civil</div>
+        <div class="seg-card-name">Civil</div>
+        <p class="seg-card-desc">Bentonitas e polímeros para fundações, paredes diafragma, estacas barrete e escavadas.</p>
+        <ul class="seg-card-list">
+          <li>Fluidos de Perfuração</li>
+          <li>Recicladoras de lama de perfuração</li>
+          <li>Assistência técnica em campo</li>
+        </ul>
+        <span class="seg-link">
+          Saiba mais
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- HDD -->
+    <a href="#" class="seg-card">
+      <div class="seg-accent"></div>
+      <div class="seg-card-img">
+        <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- HDD / Perfuração direcional -->
+          <path d="M30,300 Q100,200 150,180 Q200,160 270,100" stroke="#F07B10" stroke-width="3" opacity="0.7" fill="none" stroke-dasharray="12 6"/>
+          <circle cx="30" cy="300" r="12" fill="#F07B10" opacity="0.3" stroke="#F07B10" stroke-width="1.5"/>
+          <circle cx="270" cy="100" r="10" fill="#F07B10" opacity="0.6"/>
+          <!-- Plataforma -->
+          <rect x="10" y="310" width="80" height="16" rx="3" fill="#1C2E4A" stroke="#F07B10" stroke-width="1" opacity="0.5"/>
+          <!-- Receptor -->
+          <rect x="240" y="80" width="50" height="28" rx="3" fill="#1C2E4A" stroke="#F07B10" stroke-width="1" opacity="0.5"/>
+          <!-- Solo -->
+          <path d="M0,380 L300,380" stroke="#F07B10" stroke-width="1" opacity="0.2"/>
+          <path d="M0,350 Q50,340 100,345 Q150,350 200,340 Q250,330 300,335" stroke="#F07B10" stroke-width="1" opacity="0.15"/>
+          <!-- Sinal direcional -->
+          <circle cx="150" cy="180" r="6" fill="#F07B10" opacity="0.8"/>
+          <circle cx="150" cy="180" r="14" stroke="#F07B10" stroke-width="1" opacity="0.3" fill="none"/>
+          <circle cx="150" cy="180" r="22" stroke="#F07B10" stroke-width="0.5" opacity="0.15" fill="none"/>
+        </svg>
+      </div>
+      <div class="seg-card-body">
+        <div class="seg-card-tag">04 · Método Não Destrutivo</div>
+        <div class="seg-card-name">HDD</div>
+        <p class="seg-card-desc">Estabilidade de túnel e controle de reologia para instalações urbanas e ambientais precisas.</p>
+        <ul class="seg-card-list">
+          <li>Fluidos de Perfuração</li>
+          <li>Recicladoras de lama de perfuração</li>
+          <li>Assistência técnica em campo</li>
+        </ul>
+        <span class="seg-link">
+          Saiba mais
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div>
+      <div class="section-label">Quem somos</div>
+      <h2 class="sobre-quote">
+        Fluido não é suprimento.<br>
+        É o <span>sangue</span> da operação.
+      </h2>
+      <p class="sobre-text">
+        Na <strong>Mach Soluções para Perfuração</strong>, entendemos que cada metro perfurado representa um investimento crítico. Combinamos <strong>tecnologia de ponta</strong> e suporte técnico de campo para garantir que sua perfuração supere as condições geológicas mais complexas.
+      </p>
+      <p class="sobre-text">
+        Somos parceiros do seu rendimento — não apenas fornecedores. Nossa equipe entende a urgência da obra e está pronta para atuar com você em campo, em qualquer ponto do Brasil.
+      </p>
+      <div class="sobre-pillars">
+        <div class="pillar">
+          <div class="pillar-num">4</div>
+          <div class="pillar-label">Segmentos de Atuação</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">BR</div>
+          <div class="pillar-label">Cobertura Nacional</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">∞</div>
+          <div class="pillar-label">Suporte em Campo</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">24h</div>
+          <div class="pillar-label">Resposta Técnica</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sobre-visual">
+      <div class="sobre-card">
+        <div class="sobre-card-title">Por que a Mach?</div>
+        <ul class="sobre-card-list">
+          <li>
+            <div class="icon">⚗️</div>
+            <div>
+              <strong>Engenharia de Fluidos Personalizada</strong>
+              Desenhamos a mistura ideal para o seu tipo de solo e formação geológica.
+            </div>
+          </li>
+          <li>
+            <div class="icon">🚚</div>
+            <div>
+              <strong>Logística Inteligente</strong>
+              Agilidade na entrega para que sua sonda nunca fique parada por falta de insumo.
+            </div>
+          </li>
+          <li>
+            <div class="icon">🔧</div>
+            <div>
+              <strong>Suporte Técnico de Campo</strong>
+              Nossa equipe acompanha sua operação para ajustes em tempo real.
+            </div>
+          </li>
+          <li>
+            <div class="icon">🌿</div>
+            <div>
+              <strong>Sustentabilidade</strong>
+              Fórmulas desenvolvidas para minimizar impacto ambiental e facilitar o descarte.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="section-label">Nossos Diferenciais</div>
+  <h2 class="section-title">Por que a<br>Mach?</h2>
+  <div class="dif-grid">
+    <div class="dif-card">
+      <div class="dif-num">01</div>
+      <div class="dif-icon">⚗️</div>
+      <div class="dif-title">Engenharia Personalizada</div>
+      <p class="dif-desc">Não entregamos apenas produtos. Desenhamos a mistura ideal para o seu tipo de solo, formação geológica e profundidade de trabalho.</p>
+    </div>
+    <div class="dif-card">
+      <div class="dif-num">02</div>
+      <div class="dif-icon">🚚</div>
+      <div class="dif-title">Logística Inteligente</div>
+      <p class="dif-desc">Agilidade e confiabilidade na entrega. Sua sonda nunca deve parar por falta de insumo. Atendemos todo o território nacional.</p>
+    </div>
+    <div class="dif-card">
+      <div class="dif-num">03</div>
+      <div class="dif-icon">🔧</div>
+      <div class="dif-title">Suporte em Campo</div>
+      <p class="dif-desc">Nossa equipe técnica acompanha sua operação para ajustes em tempo real. Presença onde importa: no canteiro de obras e na frente de lavra.</p>
+    </div>
+    <div class="dif-card">
+      <div class="dif-num">04</div>
+      <div class="dif-icon">🌿</div>
+      <div class="dif-title">Sustentabilidade</div>
+      <p class="dif-desc">Fórmulas desenvolvidas para minimizar o impacto ambiental, facilitar o descarte e atender às exigências das normas ambientais brasileiras.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos">
+  <div class="produtos-header">
+    <div>
+      <div class="section-label">Catálogo Técnico</div>
+      <h2 class="section-title">Nossas<br>Soluções</h2>
+    </div>
+    <a href="#" class="btn-secondary" style="white-space:nowrap">
+      Ver catálogo completo
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="produtos-grid">
+    <div class="prod-card">
+      <div class="prod-card-tag">Categoria 01</div>
+      <div class="prod-card-name">Polímeros de Alta Performance</div>
+      <p class="prod-card-desc">Polímeros especialmente formulados para controle de viscosidade, inibição de argila e estabilização de poço em formações complexas. Indicados para Mineração e HDD.</p>
+      <div class="prod-card-props">
+        <span class="prop-badge">Inibição de argila</span>
+        <span class="prop-badge">Controle de viscosidade</span>
+        <span class="prop-badge">Alta performance</span>
+      </div>
+      <a href="#" class="prod-link">
+        Ver produto
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-card-tag">Categoria 02</div>
+      <div class="prod-card-name">Bentonitas Premium</div>
+      <p class="prod-card-desc">Viscosidade e controle de filtrado superiores para aplicações em Civil e HDD. Nossas bentonitas garantem a estabilidade da parede do furo mesmo em formações instáveis.</p>
+      <div class="prod-card-props">
+        <span class="prop-badge">Viscosidade superior</span>
+        <span class="prop-badge">Controle de filtrado</span>
+        <span class="prop-badge">Civil & HDD</span>
+      </div>
+      <a href="#" class="prod-link">
+        Ver produto
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-card-tag">Categoria 03</div>
+      <div class="prod-card-name">Lubrificantes e Aditivos</div>
+      <p class="prod-card-desc">Redução de torque e proteção contra desgaste de ferramentas. Formulações que aumentam a vida útil das brocas e reduzem o custo operacional por metro perfurado.</p>
+      <div class="prod-card-props">
+        <span class="prop-badge">Redução de torque</span>
+        <span class="prop-badge">Anti-desgaste</span>
+        <span class="prop-badge">Todos os segmentos</span>
+      </div>
+      <a href="#" class="prod-link">
+        Ver produto
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-card-tag">Categoria 04</div>
+      <div class="prod-card-name">Controle de Perda de Circulação</div>
+      <p class="prod-card-desc">Soluções rápidas e eficazes para formações fraturadas. Materiais obturantes e selantes desenvolvidos para restaurar a circulação e retomar a produtividade com segurança.</p>
+      <div class="prod-card-props">
+        <span class="prop-badge">Formações fraturadas</span>
+        <span class="prop-badge">Resposta rápida</span>
+        <span class="prop-badge">Alta eficácia</span>
+      </div>
+      <a href="#" class="prod-link">
+        Ver produto
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NORMAS -->
+<section id="normas">
+  <div class="normas-inner">
+    <div class="normas-text">Conformidade técnica</div>
+    <div class="normas-badges">
+      <div class="norma-badge"><span>ABNT</span> NBR</div>
+      <div class="norma-badge"><span>ISO</span> 9001</div>
+      <div class="norma-badge"><span>DNPM</span> / ANM</div>
+      <div class="norma-badge"><span>CONAMA</span></div>
+      <div class="norma-badge"><span>NR</span> 22</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL / CONTATO -->
+<section id="contato">
+  <div class="cta-inner">
+    <div>
+      <div class="section-label">Vamos trabalhar juntos</div>
+      <h2 class="cta-headline">
+        Pronto para otimizar<br>
+        sua <span>taxa de penetração?</span>
+      </h2>
+      <p class="cta-text">
+        Entre em contato com nossa engenharia hoje mesmo e receba um plano de fluidos personalizado para o seu projeto. Atendemos todo o Brasil.
+      </p>
+      <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20soluções%20da%20Mach%20para%20perfuração." 
+         class="cta-whatsapp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Falar via WhatsApp
+      </a>
+    </div>
+
+    <div>
+      <div class="cta-form">
+        <div class="cta-form-title">Solicitar Consultoria Técnica</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="nome">Nome</label>
+            <input class="form-input" type="text" id="nome" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="empresa">Empresa</label>
+            <input class="form-input" type="text" id="empresa" placeholder="Nome da empresa">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="telefone">WhatsApp</label>
+            <input class="form-input" type="tel" id="telefone" placeholder="(00) 00000-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="segmento">Segmento</label>
+            <select class="form-select" id="segmento">
+              <option value="" disabled selected>Selecione</option>
+              <option>Mineração</option>
+              <option>Poços de Água</option>
+              <option>Construção Civil</option>
+              <option>HDD (Perfuração Direcional)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mensagem">Descreva seu desafio</label>
+          <textarea class="form-textarea" id="mensagem" placeholder="Tipo de solo, profundidade estimada, equipamento utilizado..."></textarea>
+        </div>
+        <button class="form-submit" type="button" onclick="submitForm()">
+          Solicitar Consultoria Técnica
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">MACH<span>.</span></div>
+      <p class="footer-brand-desc">
+        Soluções de engenharia química de alta performance para Mineração, Água, Civil e HDD. Parceiros do seu rendimento.
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Segmentos</div>
+      <ul class="footer-links">
+        <li><a href="#">Mineração</a></li>
+        <li><a href="#">Poços de Água</a></li>
+        <li><a href="#">Construção Civil</a></li>
+        <li><a href="#">HDD</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Produtos</div>
+      <ul class="footer-links">
+        <li><a href="#">Polímeros</a></li>
+        <li><a href="#">Bentonitas</a></li>
+        <li><a href="#">Lubrificantes</a></li>
+        <li><a href="#">Controle de Perda</a></li>
+        <li><a href="#">Catálogo Técnico</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contato</div>
+      <div class="footer-contact-item">
+        <div>
+          <strong>WhatsApp Comercial</strong>
+          (00) 00000-0000
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <div>
+          <strong>E-mail</strong>
+          contato@machperfuracao.com.br
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <div>
+          <strong>Atendimento</strong>
+          Brasil inteiro
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>Mach</span> Soluções para Perfuração. Todos os direitos reservados.</div>
+    <div class="footer-copy">Desenvolvido com engenharia e propósito.</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5500000000000" class="whatsapp-float" target="_blank" rel="noopener" title="Falar via WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.background = window.scrollY > 60 
+      ? 'rgba(10,22,40,0.98)' 
+      : 'rgba(10,22,40,0.92)';
+  });
+
+  // Mobile burger (visual only — expandable)
+  document.getElementById('burger').addEventListener('click', function() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:rgba(10,22,40,0.98);padding:24px 5vw;gap:20px;border-bottom:1px solid #1E3150;z-index:99;';
+    }
+  });
+
+  // Form submit
+  function submitForm() {
+    const nome = document.getElementById('nome').value.trim();
+    const empresa = document.getElementById('empresa').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const segmento = document.getElementById('segmento').value;
+    const mensagem = document.getElementById('mensagem').value.trim();
+
+    if (!nome || !telefone || !segmento) {
+      alert('Por favor, preencha pelo menos seu nome, WhatsApp e segmento.');
+      return;
+    }
+
+    const msg = `Olá! Sou ${nome}${empresa ? ' da empresa ' + empresa : ''}. Trabalho no segmento de *${segmento}* e gostaria de uma consultoria técnica.${mensagem ? '\n\nDesafio: ' + mensagem : ''}`;
+    const url = `https://wa.me/5500000000000?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  // Intersection Observer para animações ao rolar
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.seg-card, .dif-card, .prod-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.3s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
